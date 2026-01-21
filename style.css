@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Pacifico&display=swap');
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+#page-home {
+    min-height: 100vh;
+    background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url('frames/home.jpeg');
+    background-size: cover;
+    background-position: center;
+}
+
+.page {
+    display: none;
+    width: 100%;
+}
+
+.page.active {
+    display: flex !important;
+}
+
+/* Mirror Video */
+#video-feed {
+    transform: scaleX(-1);
+}
+
+/* Selection Item */
+.photo-item {
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+.photo-item.selected {
+    box-shadow: 0 0 0 5px #4f46e5;
+    border-radius: 1.5rem;
+    transform: scale(0.96);
+}
+
+.photo-item.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #4f46e5;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* Flash Animation */
+#flash {
+    transition: opacity 0.1s ease-out;
+}
+
+/* Efek dasar untuk semua tombol editor */
+.frame-btn,
+.layout-btn {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efek saat kursor melintas (Hover) */
+.frame-btn:hover {
+    transform: translateY(-2px);
+    border-color: #818cf8;
+    /* Indigo terang */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Efek saat tombol terpilih (Active) */
+.frame-btn.active {
+    border-color: #4f46e5 !important;
+    /* Indigo pekat */
+    background-color: #eef2ff !important;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+/* Animasi klik (Scale down sedikit) */
+.frame-btn:active {
+    transform: scale(0.95);
+}
+
+/* Tambahkan hiasan lingkaran blur di background */
+#page-home::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: rgba(79, 70, 229, 0.1);
+    border-radius: 50%;
+    filter: blur(100px);
+    top: -100px;
+    right: -100px;
+    z-index: 0;
+}
+
+/* Navigasi Halaman */
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    flex-direction: column;
+}
+
+.page.active {
+    display: flex;
+}
+
+/* Kamera & Efek */
+#video-feed {
+    transform: scaleX(-1);
+    /* Efek Mirror */
+}
+
+/* Seleksi Foto */
+.photo-item.selected {
+    border: 4px solid #4f46e5;
+    transform: scale(0.95);
+    border-radius: 2rem;
+}
+
+/* Editor Frame Buttons */
+.frame-btn.active {
+    border-color: #4f46e5;
+    background-color: #eef2ff;
+}
+
+/* Animasi Fade In */
+.animate-in {
+    animation: fadeIn 0.7s ease-out;
+}
+
+/* Efek dasar untuk semua tombol editor */
+.frame-btn,
+.layout-btn {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efek saat kursor melintas (Hover) */
+.frame-btn:hover {
+    transform: translateY(-2px);
+    border-color: #818cf8;
+    /* Indigo terang */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Efek saat tombol terpilih (Active) */
+.frame-btn.active {
+    border-color: #4f46e5 !important;
+    /* Indigo pekat */
+    background-color: #eef2ff !important;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+/* Animasi klik (Scale down sedikit) */
+.frame-btn:active {
+    transform: scale(0.95);
+}
+
+/* Pastikan Canvas selalu muat di layar HP */
+#finalCanvas {
+    max-width: 100%;
+    height: auto !important;
+}
+
+.photo-item.selected {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 4px #4f46e5;
+    /* Warna indigo */
+}
+
+/* Tambahkan overlay centang jika ingin lebih jelas */
+.photo-item.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #4f46e5;
+    color: white;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.page.active {
+    display: flex !important;
+    /* Memaksa tampil sebagai flexbox */
+}
+
+/* Mengatur agar elemen sticky hanya aktif di layar Desktop (lebar > 1024px) */
+@media (max-width: 1024px) {
+    .lg\:sticky {
+        position: relative !important;
+        top: 0 !important;
+    }
+
+    /* Tambahan agar navigasi tidak terlalu menutupi konten di mobile */
+    nav {
+        padding: 1rem !important;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
